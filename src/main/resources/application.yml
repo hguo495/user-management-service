@@ -1,0 +1,77 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 15m  # 15 minutes session timeout as required
+
+spring:
+  application:
+    name: user-management-service
+  
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/ums
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 连接池配置
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update  # 改为update，自动创建/更新表结构
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true  # 格式化SQL输出
+        use_sql_comments: true
+    # 数据库初始化
+    defer-datasource-initialization: true
+
+  # OAuth2配置（保留用于web登录）
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23li5srdUS9GKCIgAS
+            client-secret: a4875d5993ddc8d4734d59791dcc4e58f5d3ace1
+            scope:
+              - user:email
+              - read:user
+        provider:
+          github:
+            authorization-uri: https://github.com/login/oauth/authorize
+            token-uri: https://github.com/login/oauth/access_token
+            user-info-uri: https://api.github.com/user
+            user-name-attribute: id
+
+# 日志配置（增强调试能力）
+logging:
+  level:
+    org.ac.cst8277.guo.hongchen: DEBUG
+    org.springframework.security: DEBUG  # 安全相关日志
+    org.hibernate.SQL: DEBUG  # SQL语句
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # SQL参数
+    org.springframework.web: DEBUG  # Web请求日志
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# 自定义应用配置
+app:
+  # Bearer Token配置
+  token:
+    expiration-hours: 24
+    cleanup-interval: 3600000
+
+  # API配置
+  api:
+    base-path: /api
+    version: v1

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - User Management Service</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .token-box { background-color: #f5f5f5; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .token { font-family: monospace; word-break: break-all; background-color: #fff; padding: 10px; border: 1px solid #ddd; }
+        .btn { padding: 10px 20px; background-color: #333; color: white; text-decoration: none; border-radius: 5px; margin: 5px; }
+        .btn:hover { background-color: #555; }
+        .info { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard</h1>
+        <h2>Welcome, <span th:text="${name ?: login}">User</span>!</h2>
+        
+        <div class="info">
+            <h3>User Information</h3>
+            <p><strong>Name:</strong> <span th:text="${name ?: 'Not provided'}">Name</span></p>
+            <p><strong>GitHub Login:</strong> <span th:text="${login}">Login</span></p>
+            <p><strong>Email:</strong> <span th:text="${email ?: 'Private'}">Email</span></p>
+        </div>
+        
+        <div class="token-box">
+            <h3>Your API Token</h3>
+            <p>Use this token to access other services (valid for 15 minutes):</p>
+            <div class="token" th:text="${token}">token-will-appear-here</div>
+        </div>
+        
+        <div class="info">
+            <h3>How to use your token:</h3>
+            <p>Include this token in your API requests as an Authorization header:</p>
+            <code>Authorization: Bearer &lt;your-token&gt;</code>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="/users" class="btn">View All Users</a>
+            <a href="/roles" class="btn">View All Roles</a>
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 14px; color: #666;">
+            CST8277 Assignment 4 - OAuth 2.0 Implementation
+        </p>
+    </div>
+</body>
+</html>

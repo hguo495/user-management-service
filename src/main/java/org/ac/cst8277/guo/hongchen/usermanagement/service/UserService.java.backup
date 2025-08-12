@@ -1,0 +1,49 @@
+package org.ac.cst8277.guo.hongchen.usermanagement.service;
+
+import org.ac.cst8277.guo.hongchen.usermanagement.dto.UserResponse;
+import org.ac.cst8277.guo.hongchen.usermanagement.entity.User;
+import org.ac.cst8277.guo.hongchen.usermanagement.entity.Role;
+import org.ac.cst8277.guo.hongchen.usermanagement.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@Service
+public class UserService {
+    
+    @Autowired
+    private UserRepository userRepository;
+    
+    public List<UserResponse> getAllUsers() {
+        List<User> users = userRepository.findAll();
+        
+        return users.stream()
+            .map(this::convertToUserResponse)
+            .collect(Collectors.toList());
+    }
+    
+    private UserResponse convertToUserResponse(User user) {
+        Set<String> roles = user.getRoles().stream()
+            .map(Role::getName)
+            .collect(Collectors.toSet());
+            
+        String userId = bytesToHex(user.getId());
+        
+        return new UserResponse(userId, user.getName(), user.getEmail(), roles);
+    }
+    
+    private String bytesToHex(byte[] bytes) {
+        StringBuilder hexString = new StringBuilder();
+        for (byte b : bytes) {
+            String hex = Integer.toHexString(0xff & b);
+            if (hex.length() == 1) {
+                hexString.append('0');
+            }
+            hexString.append(hex);
+        }
+        return hexString.toString().toUpperCase();
+    }
+}
